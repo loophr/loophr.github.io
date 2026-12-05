@@ -3,34 +3,32 @@
    orange = low-pass guidance, purple = loops (light: shallow, dark: deep), burgundy = ours.
    System fonts only: the page must work offline. */
 :root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #eceef3;
-  --fg: #15171c;
-  --muted: #5b6270;
-  --line: #d9dce4;
-  --accent: #8b1e2d;
-  --accent-fg: #ffffff;
-  --ref: #2f6fb0;
-  --win: #3d8b5a;
-  --lp: #d9822b;
-  --loop2: #c3b1ea;
-  --loop4: #5a3ea6;
-  --logo-a: #c3b1ea; /* logo: pixel lobe light end */
-  --logo-b: #5a3ea6; /* logo: pixel lobe dark end and vector lobe */
+  --bg: #0f1115;
+  --surface: #171a20;
+  --surface-2: #20242c;
+  --fg: #e8eaee;
+  --muted: #9aa1ad;
+  --line: #2b303a;
+  --accent: #e0566a;
+  --accent-fg: #160407;
+  --ref: #6aa6e8;
+  --win: #5fbf83;
+  --lp: #f0a050;
+  --loop2: #9f88d8;
+  --loop4: #6c4fd0;
+  --logo-a: #9f88d8; /* logo: pixel lobe light end */
+  --logo-b: #8467e0; /* logo: pixel lobe dark end and vector lobe */
   --shade: rgba(9, 11, 15, 0.86);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --wrap: 1200px;
   --gutter: max(16px, env(safe-area-inset-left, 0px));
-  color-scheme: light;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1115; --surface: #171a20; --surface-2: #20242c; --fg: #e8eaee; --muted: #9aa1ad; --line: #2b303a;
-    --accent: #e0566a; --accent-fg: #160407; --ref: #6aa6e8; --win: #5fbf83; --lp: #f0a050;
-    --loop2: #9f88d8; --loop4: #6c4fd0; --logo-a: #9f88d8; --logo-b: #8467e0; color-scheme: dark;
-  }
+:root[data-theme="light"] {
+  --bg: #f6f7f9; --surface: #ffffff; --surface-2: #eceef3; --fg: #15171c; --muted: #5b6270; --line: #d9dce4;
+  --accent: #8b1e2d; --accent-fg: #ffffff; --ref: #2f6fb0; --win: #3d8b5a; --lp: #d9822b;
+  --loop2: #c3b1ea; --loop4: #5a3ea6; --logo-a: #c3b1ea; --logo-b: #5a3ea6; color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -248,3 +246,8 @@ tr.ours td:first-child { color: var(--accent); font-weight: 650; }
 .bib-box { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
 .bib-code { margin: 0; font-family: var(--mono); font-size: 0.85rem; line-height: 1.55; overflow-x: auto; color: var(--fg); white-space: pre; }
 .bib-copy { position: absolute; top: 12px; right: 12px; }
+
+.theme-toggle { margin-left: auto; flex-shrink: 0; border: 1px solid var(--line); background: var(--surface);
+  color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; transition: border-color .15s, color .15s; }
+.theme-toggle:hover { border-color: var(--muted); color: var(--fg); }
